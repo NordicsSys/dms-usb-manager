@@ -36,9 +36,11 @@ Settings (e.g. **Mod+,**) → **Plugins** → **Browse** → install **USB Manag
 
 ```bash
 git clone https://github.com/NordicsSys/dms-usb-manager.git \
-  ~/.config/DankMaterialShell/plugins/USBManager
+  ~/.config/dms/plugins/usbManager
 dms restart   # or reload your session
 ```
+
+Older DMS releases use `~/.config/DankMaterialShell/plugins/` instead.
 
 Enable **USB Manager** and its daemon in plugin settings.
 
