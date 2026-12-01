@@ -8,8 +8,7 @@ import qs.Services
 
 /**
  * USBManagerService - Singleton for USB device state and operations.
- * Uses helpers/usb_manager.sh to list removable USB drives.
- * Only exposes devices where RM=1 (removable).
+ * Uses helpers/usb_manager.sh to list USB drives (parent disk TRAN=usb).
  */
 Singleton {
     id: root
@@ -21,13 +20,18 @@ Singleton {
     property bool _hasLoadedOnce: false
     signal devicesUpdated()
 
-    // Resolved at startup: DMS installs to ~/.config/DankMaterialShell/plugins/<id> (usbManager).
-    // Fall back to USBManager for older/case-mismatched checkouts on case-sensitive filesystems.
-    property string pluginDir: ""
-    property bool _pluginDirReady: false
+    // Directory this plugin is loaded from, whatever the shell calls it:
+    // ~/.config/dms/plugins (Dux), ~/.config/DankMaterialShell/plugins (older DMS),
+    // usbManager or USBManager, symlinked or not. The URL is percent-encoded, so decode it.
+    readonly property string pluginDir: {
+        const url = Qt.resolvedUrl(".").toString();
+        if (!url.startsWith("file://"))
+            return "";
+        return decodeURIComponent(url.substring(7)).replace(/\/+$/, "");
+    }
 
     function refreshDevices() {
-        if (!_pluginDirReady || !pluginDir)
+        if (!pluginDir)
             return;
         // Only show the spinner on the genuine first load. Background polls
         // (every 5s) must not toggle isLoading, or the list flickers each tick.
@@ -130,23 +134,5 @@ Singleton {
         });
     }
 
-    Component.onCompleted: {
-        const resolveSh =
-            'base="$HOME/.config/DankMaterialShell/plugins"\n' +
-            'for n in usbManager USBManager; do\n' +
-            '  if [ -f "$base/$n/helpers/usb_manager.sh" ]; then\n' +
-            '    printf %s "$base/$n"\n' +
-            '    exit 0\n' +
-            '  fi\n' +
-            'done\n' +
-            'printf %s "$base/usbManager"\n';
-        Proc.runCommand("usbManager:resolveDir", ["bash", "-c", resolveSh], (output, exitCode) => {
-            const home = Quickshell.env("HOME");
-            const fallback = home + "/.config/DankMaterialShell/plugins/usbManager";
-            const resolved = (output || "").trim();
-            root.pluginDir = resolved.length > 0 ? resolved : fallback;
-            root._pluginDirReady = true;
-            refreshDevices();
-        });
-    }
+    Component.onCompleted: refreshDevices()
 }
