@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 /**
  * ResizeDialog - Confirmation dialog for resizing a partition.
@@ -69,7 +70,7 @@ Rectangle {
                 color: Theme.surfaceVariantText
             }
 
-            DankTextField {
+            DTextField {
                 id: sizeInput
                 width: parent.width - Theme.spacingL * 2
                 placeholderText: "max"
@@ -81,7 +82,7 @@ Rectangle {
                 color: Theme.surfaceVariantText
             }
 
-            DankTextField {
+            DTextField {
                 id: confirmInput
                 width: parent.width - Theme.spacingL * 2
                 placeholderText: "RESIZE"
@@ -89,14 +90,14 @@ Rectangle {
 
             Row {
                 spacing: Theme.spacingS
-                DankButton {
+                DButton {
                     text: "Cancel"
                     onClicked: {
                         root.close();
                         root.rejected();
                     }
                 }
-                DankButton {
+                DButton {
                     text: "Resize"
                     iconName: "aspect_ratio"
                     enabled: confirmInput.text === "RESIZE" && sizeInput.text.length > 0
