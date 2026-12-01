@@ -5,12 +5,13 @@ import qs.Common
 import qs.Modals.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 
 /**
  * USBManagerPanel - Main UI modal for USB drive management.
  * Lists connected USB drives with Mount/Unmount, Eject, Format, Resize actions.
  */
-DankModal {
+DModal {
     id: root
 
     layerNamespace: "dms:plugins:usbManager"
@@ -51,7 +52,7 @@ DankModal {
                     width: parent.width
                     spacing: Theme.spacingM
 
-                    DankIcon {
+                    DIcon {
                         name: "usb"
                         size: Theme.iconSize + 4
                         color: Theme.primary
@@ -68,14 +69,14 @@ DankModal {
 
                     Item { Layout.fillWidth: true }
 
-                    DankActionButton {
+                    DActionButton {
                         iconName: "refresh"
                         iconSize: Theme.iconSize - 2
                         iconColor: Theme.surfaceText
                         onClicked: USBManagerService.refreshDevices()
                     }
 
-                    DankActionButton {
+                    DActionButton {
                         iconName: "close"
                         iconSize: Theme.iconSize - 2
                         iconColor: Theme.surfaceText
@@ -122,7 +123,7 @@ DankModal {
                                 width: parent.width
                                 spacing: Theme.spacingS
 
-                                DankIcon {
+                                DIcon {
                                     name: "sim_card"
                                     size: Theme.iconSize
                                     color: Theme.primary
@@ -157,7 +158,7 @@ DankModal {
                                     spacing: 4
                                     anchors.verticalCenter: parent.verticalCenter
 
-                                    DankActionButton {
+                                    DActionButton {
                                         iconName: modelData.mountpoint ? "folder_open" : "usb"
                                         iconSize: Theme.iconSize - 4
                                         iconColor: Theme.surfaceText
@@ -170,21 +171,21 @@ DankModal {
                                         }
                                     }
 
-                                    DankActionButton {
+                                    DActionButton {
                                         iconName: "power_settings_new"
                                         iconSize: Theme.iconSize - 4
                                         iconColor: Theme.surfaceText
                                         onClicked: USBManagerService.eject(modelData.device)
                                     }
 
-                                    DankActionButton {
+                                    DActionButton {
                                         iconName: "format_paint"
                                         iconSize: Theme.iconSize - 4
                                         iconColor: Theme.surfaceText
                                         onClicked: root.showFormatDialog(modelData)
                                     }
 
-                                    DankActionButton {
+                                    DActionButton {
                                         iconName: "aspect_ratio"
                                         iconSize: Theme.iconSize - 4
                                         iconColor: Theme.surfaceText

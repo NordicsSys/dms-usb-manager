@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 /**
  * FormatDialog - Confirmation dialog for formatting a USB drive.
@@ -81,7 +82,7 @@ Rectangle {
                             { text: "exFAT", value: "exfat" },
                             { text: "ext4", value: "ext4" }
                         ]
-                        delegate: DankButton {
+                        delegate: DButton {
                             text: modelData.text
                             font.pixelSize: Theme.fontSizeSmall
                             onClicked: root.selectedFsType = modelData.value
@@ -96,7 +97,7 @@ Rectangle {
                 color: Theme.surfaceVariantText
             }
 
-            DankTextField {
+            DTextField {
                 id: confirmInput
                 width: parent.width - Theme.spacingL * 2
                 placeholderText: "FORMAT"
@@ -104,14 +105,14 @@ Rectangle {
 
             Row {
                 spacing: Theme.spacingS
-                DankButton {
+                DButton {
                     text: "Cancel"
                     onClicked: {
                         root.close();
                         root.rejected();
                     }
                 }
-                DankButton {
+                DButton {
                     text: "Format"
                     iconName: "format_paint"
                     enabled: confirmInput.text === "FORMAT"

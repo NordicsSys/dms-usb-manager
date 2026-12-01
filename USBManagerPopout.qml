@@ -4,6 +4,7 @@ import Quickshell
 import qs.Common
 import qs.Widgets
 import qs.Services
+import qs.DCommon.Widgets
 
 /**
  * USBManagerPopout - Bar popout: device list, mount/eject/format/resize flows.
@@ -64,7 +65,7 @@ PopoutComponent {
             width: parent.width
             spacing: Theme.spacingS
 
-            DankActionButton {
+            DActionButton {
                 visible: popoutRoot.currentView !== "list"
                 iconName: "arrow_back"
                 iconSize: Theme.iconSize - 4
@@ -74,7 +75,7 @@ PopoutComponent {
                 onClicked: popoutRoot.backToList()
             }
 
-            DankIcon {
+            DIcon {
                 visible: popoutRoot.currentView === "list"
                 name: "usb"
                 size: Theme.iconSize + 2
@@ -94,7 +95,7 @@ PopoutComponent {
 
             Item { Layout.fillWidth: true }
 
-            DankActionButton {
+            DActionButton {
                 visible: popoutRoot.currentView === "list"
                 iconName: "refresh"
                 iconSize: Theme.iconSize - 4
@@ -143,7 +144,7 @@ PopoutComponent {
                     y: Theme.spacingS
                     spacing: Theme.spacingS
 
-                    DankIcon {
+                    DIcon {
                         name: "sim_card"
                         size: Theme.iconSize
                         color: Theme.primary
@@ -178,7 +179,7 @@ PopoutComponent {
                         spacing: 3
                         anchors.verticalCenter: parent.verticalCenter
 
-                        DankActionButton {
+                        DActionButton {
                             iconName: modelData.mountpoint && modelData.mountpoint.length > 0 ? "folder_open" : "usb"
                             iconSize: Theme.iconSize - 4
                             iconColor: Theme.surfaceText
@@ -212,7 +213,7 @@ PopoutComponent {
                             }
                         }
 
-                        DankActionButton {
+                        DActionButton {
                             iconName: "eject"
                             iconSize: Theme.iconSize - 4
                             iconColor: Theme.surfaceText
@@ -228,7 +229,7 @@ PopoutComponent {
                             })
                         }
 
-                        DankActionButton {
+                        DActionButton {
                             iconName: "format_paint"
                             iconSize: Theme.iconSize - 4
                             iconColor: Theme.surfaceText
@@ -237,7 +238,7 @@ PopoutComponent {
                             onClicked: popoutRoot.goToFormat(modelData)
                         }
 
-                        DankActionButton {
+                        DActionButton {
                             iconName: "aspect_ratio"
                             iconSize: Theme.iconSize - 4
                             iconColor: Theme.surfaceText
@@ -272,7 +273,7 @@ PopoutComponent {
                     { label: "exFAT", value: "exfat" },
                     { label: "ext4",  value: "ext4"  }
                 ]
-                delegate: DankButton {
+                delegate: DButton {
                     text: modelData.label
                     buttonHeight: 32
                     backgroundColor: popoutRoot.selectedFsType === modelData.value
@@ -291,7 +292,7 @@ PopoutComponent {
             color: Theme.surfaceVariantText
         }
 
-        DankTextField {
+        DTextField {
             id: formatConfirmInput
             visible: popoutRoot.currentView === "format"
             width: parent.width
@@ -302,13 +303,13 @@ PopoutComponent {
             visible: popoutRoot.currentView === "format"
             spacing: Theme.spacingS
 
-            DankButton {
+            DButton {
                 text: "Cancel"
                 buttonHeight: 36
                 onClicked: popoutRoot.backToList()
             }
 
-            DankButton {
+            DButton {
                 text: "Format"
                 iconName: "format_paint"
                 buttonHeight: 36
@@ -341,7 +342,7 @@ PopoutComponent {
             color: Theme.surfaceVariantText
         }
 
-        DankTextField {
+        DTextField {
             id: resizeSizeInput
             visible: popoutRoot.currentView === "resize"
             width: parent.width
@@ -355,7 +356,7 @@ PopoutComponent {
             color: Theme.surfaceVariantText
         }
 
-        DankTextField {
+        DTextField {
             id: resizeConfirmInput
             visible: popoutRoot.currentView === "resize"
             width: parent.width
@@ -366,13 +367,13 @@ PopoutComponent {
             visible: popoutRoot.currentView === "resize"
             spacing: Theme.spacingS
 
-            DankButton {
+            DButton {
                 text: "Cancel"
                 buttonHeight: 36
                 onClicked: popoutRoot.backToList()
             }
 
-            DankButton {
+            DButton {
                 text: "Resize"
                 iconName: "aspect_ratio"
                 buttonHeight: 36

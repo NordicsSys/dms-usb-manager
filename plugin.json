@@ -3,6 +3,7 @@
     "name": "USB Manager",
     "description": "Bar widget: monitor USB drives, mount/unmount, format, resize. Shows notifications when USB plugged/removed.",
     "version": "1.2.0",
+    "requires_dms": ">=2.0.0",
     "author": "NordicsSys",
     "icon": "usb",
     "type": "widget",
